@@ -1,0 +1,347 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────
+   BASE
+───────────────────────────────────────── */
+@layer base {
+    html { @apply antialiased; }
+    body { @apply bg-gray-50 text-gray-800 font-sans; }
+    *, *::before, *::after { @apply box-border; }
+    ::-webkit-scrollbar { @apply w-1.5 h-1.5; }
+    ::-webkit-scrollbar-track { @apply bg-gray-100; }
+    ::-webkit-scrollbar-thumb { @apply bg-gray-300 rounded-full; }
+    ::-webkit-scrollbar-thumb:hover { @apply bg-gray-400; }
+}
+
+/* ─────────────────────────────────────────
+   LAYOUT
+───────────────────────────────────────── */
+@layer components {
+
+    /* Sidebar */
+    .sidebar {
+        @apply fixed top-0 left-0 h-full w-64 bg-hotel-600 text-white flex flex-col z-30
+               transition-transform duration-300 ease-in-out;
+    }
+    .sidebar-logo {
+        @apply flex items-center gap-3 px-6 py-5 border-b border-hotel-700;
+    }
+    .sidebar-logo-icon {
+        @apply w-10 h-10 bg-gold-500 rounded-xl flex items-center justify-center flex-shrink-0;
+    }
+    .sidebar-logo-text {
+        @apply text-sm font-bold leading-tight;
+    }
+    .sidebar-logo-sub {
+        @apply text-xs text-blue-200;
+    }
+    .sidebar-nav {
+        @apply flex-1 overflow-y-auto py-4 px-3 space-y-0.5;
+    }
+    .sidebar-section {
+        @apply px-3 pt-5 pb-1 text-xs font-semibold text-blue-300 uppercase tracking-widest;
+    }
+    .nav-link {
+        @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
+               text-blue-100 hover:bg-hotel-700 hover:text-white
+               transition-all duration-150 cursor-pointer select-none;
+    }
+    .nav-link.active {
+        @apply bg-white/15 text-white shadow-sm;
+    }
+    .nav-link .nav-icon {
+        @apply w-5 h-5 flex-shrink-0 opacity-80;
+    }
+    .nav-link.active .nav-icon { @apply opacity-100; }
+
+    /* Main content */
+    .main-wrapper {
+        @apply ml-64 flex flex-col min-h-screen;
+    }
+    .topbar {
+        @apply sticky top-0 z-20 h-16 bg-white border-b border-gray-200
+               flex items-center justify-between px-6 shadow-card;
+    }
+    .page-content {
+        @apply flex-1 p-6;
+    }
+
+    /* Cards */
+    .card {
+        @apply bg-white rounded-2xl shadow-card p-6 border border-gray-100;
+    }
+    .card-header {
+        @apply flex items-center justify-between mb-5;
+    }
+    .card-title {
+        @apply text-base font-semibold text-gray-800;
+    }
+
+    /* Stat cards */
+    .stat-card {
+        @apply card flex items-center gap-4 hover:shadow-card-hover transition-shadow duration-200;
+    }
+    .stat-icon {
+        @apply w-12 h-12 rounded-xl flex items-center justify-center text-white flex-shrink-0;
+    }
+    .stat-icon svg { @apply w-6 h-6; }
+
+    /* Buttons */
+    .btn {
+        @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium
+               transition-all duration-150 cursor-pointer select-none focus:outline-none
+               focus:ring-2 focus:ring-offset-1 disabled:opacity-50 disabled:cursor-not-allowed;
+    }
+    .btn-primary {
+        @apply btn bg-hotel-600 text-white hover:bg-hotel-700 focus:ring-hotel-500 shadow-sm;
+    }
+    .btn-secondary {
+        @apply btn bg-white text-gray-700 border border-gray-300 hover:bg-gray-50
+               focus:ring-gray-400 shadow-sm;
+    }
+    .btn-success {
+        @apply btn bg-green-600 text-white hover:bg-green-700 focus:ring-green-500 shadow-sm;
+    }
+    .btn-danger {
+        @apply btn bg-red-600 text-white hover:bg-red-700 focus:ring-red-500 shadow-sm;
+    }
+    .btn-warning {
+        @apply btn bg-yellow-500 text-white hover:bg-yellow-600 focus:ring-yellow-400 shadow-sm;
+    }
+    .btn-gold {
+        @apply btn bg-gold-500 text-white hover:bg-gold-600 focus:ring-gold-400 shadow-sm;
+    }
+    .btn-sm { @apply btn text-xs px-3 py-1.5; }
+    .btn-lg { @apply btn text-base px-6 py-3; }
+    .btn-icon {
+        @apply btn p-2 rounded-lg;
+    }
+
+    /* Badges */
+    .badge {
+        @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    }
+    .badge-green   { @apply badge bg-green-100 text-green-800; }
+    .badge-red     { @apply badge bg-red-100 text-red-800; }
+    .badge-yellow  { @apply badge bg-yellow-100 text-yellow-800; }
+    .badge-blue    { @apply badge bg-blue-100 text-blue-800; }
+    .badge-orange  { @apply badge bg-orange-100 text-orange-800; }
+    .badge-purple  { @apply badge bg-purple-100 text-purple-800; }
+    .badge-gray    { @apply badge bg-gray-100 text-gray-700; }
+    .badge-hotel   { @apply badge bg-hotel-100 text-hotel-700; }
+    .badge-gold    { @apply badge bg-yellow-100 text-yellow-700; }
+
+    /* Room status badges */
+    .room-available   { @apply badge-green; }
+    .room-occupied    { @apply badge-red; }
+    .room-cleaning    { @apply badge-yellow; }
+    .room-maintenance { @apply badge-orange; }
+    .room-reserved    { @apply badge-blue; }
+
+    /* Reservation status badges */
+    .res-pending      { @apply badge-yellow; }
+    .res-confirmed    { @apply badge-blue; }
+    .res-checked-in   { @apply badge-green; }
+    .res-checked-out  { @apply badge-gray; }
+    .res-cancelled    { @apply badge-red; }
+    .res-no-show      { @apply badge-orange; }
+
+    /* Tables */
+    .table-wrapper {
+        @apply overflow-x-auto rounded-xl border border-gray-100;
+    }
+    table.data-table {
+        @apply w-full text-sm text-gray-700;
+    }
+    table.data-table thead {
+        @apply bg-gray-50 border-b border-gray-200;
+    }
+    table.data-table th {
+        @apply px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide;
+    }
+    table.data-table td {
+        @apply px-4 py-3 border-b border-gray-50;
+    }
+    table.data-table tbody tr:hover {
+        @apply bg-gray-50/70;
+    }
+    table.data-table tbody tr:last-child td {
+        @apply border-b-0;
+    }
+
+    /* Forms */
+    .form-group {
+        @apply flex flex-col gap-1.5;
+    }
+    .form-label {
+        @apply text-sm font-medium text-gray-700;
+    }
+    .form-input {
+        @apply w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm text-gray-800
+               bg-white placeholder-gray-400
+               focus:outline-none focus:ring-2 focus:ring-hotel-500/30 focus:border-hotel-500
+               disabled:bg-gray-50 disabled:text-gray-500
+               transition-colors duration-150;
+    }
+    .form-select {
+        @apply form-input appearance-none cursor-pointer;
+    }
+    .form-textarea {
+        @apply form-input resize-none;
+    }
+    .form-error {
+        @apply text-xs text-red-600 mt-0.5;
+    }
+    .form-hint {
+        @apply text-xs text-gray-400;
+    }
+
+    /* Modal */
+    .modal-overlay {
+        @apply fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm;
+    }
+    .modal-panel {
+        @apply bg-white rounded-2xl shadow-2xl w-full max-h-[90vh] overflow-y-auto
+               transform transition-all duration-200;
+    }
+    .modal-header {
+        @apply flex items-center justify-between px-6 py-4 border-b border-gray-100;
+    }
+    .modal-title {
+        @apply text-base font-semibold text-gray-800;
+    }
+    .modal-body {
+        @apply px-6 py-5;
+    }
+    .modal-footer {
+        @apply flex items-center justify-end gap-3 px-6 py-4 border-t border-gray-100 bg-gray-50/50 rounded-b-2xl;
+    }
+
+    /* Page headers */
+    .page-header {
+        @apply flex items-center justify-between mb-6;
+    }
+    .page-title {
+        @apply text-xl font-bold text-gray-900;
+    }
+    .page-subtitle {
+        @apply text-sm text-gray-500 mt-0.5;
+    }
+
+    /* Section titles */
+    .section-title {
+        @apply text-sm font-semibold text-gray-700 uppercase tracking-wide mb-4;
+    }
+
+    /* Empty state */
+    .empty-state {
+        @apply flex flex-col items-center justify-center py-16 text-center;
+    }
+    .empty-icon {
+        @apply w-16 h-16 text-gray-300 mb-4;
+    }
+    .empty-title {
+        @apply text-base font-semibold text-gray-600;
+    }
+    .empty-text {
+        @apply text-sm text-gray-400 mt-1;
+    }
+
+    /* Loading spinner */
+    .spinner {
+        @apply inline-block w-5 h-5 border-2 border-current border-t-transparent rounded-full animate-spin;
+    }
+
+    /* Notifications/Alerts */
+    .alert {
+        @apply flex items-start gap-3 p-4 rounded-xl border text-sm;
+    }
+    .alert-success { @apply alert bg-green-50 border-green-200 text-green-800; }
+    .alert-error   { @apply alert bg-red-50   border-red-200   text-red-800; }
+    .alert-warning { @apply alert bg-yellow-50 border-yellow-200 text-yellow-800; }
+    .alert-info    { @apply alert bg-blue-50  border-blue-200  text-blue-800; }
+
+    /* Dashboard grid */
+    .stats-grid {
+        @apply grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4;
+    }
+    .charts-grid {
+        @apply grid grid-cols-1 lg:grid-cols-3 gap-6;
+    }
+    .charts-grid .chart-main {
+        @apply lg:col-span-2;
+    }
+
+    /* Tabs */
+    .tab-list {
+        @apply flex space-x-1 bg-gray-100 rounded-xl p-1;
+    }
+    .tab-item {
+        @apply flex-1 text-center px-4 py-2 text-sm font-medium rounded-lg cursor-pointer
+               text-gray-500 hover:text-gray-700 transition-all duration-150;
+    }
+    .tab-item.active {
+        @apply bg-white text-hotel-600 shadow-card font-semibold;
+    }
+
+    /* Room card grid */
+    .rooms-grid {
+        @apply grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3;
+    }
+    .room-card {
+        @apply relative bg-white rounded-xl border-2 p-3 cursor-pointer
+               transition-all duration-150 hover:shadow-card-hover select-none;
+    }
+    .room-card.available    { @apply border-green-200 hover:border-green-400; }
+    .room-card.occupied     { @apply border-red-200 hover:border-red-400; }
+    .room-card.cleaning     { @apply border-yellow-200 hover:border-yellow-400; }
+    .room-card.maintenance  { @apply border-orange-200 hover:border-orange-400; }
+    .room-card.reserved     { @apply border-blue-200 hover:border-blue-400; }
+
+    /* Calendar */
+    .calendar-grid {
+        @apply grid gap-px bg-gray-200 rounded-xl overflow-hidden;
+    }
+    .calendar-day {
+        @apply bg-white p-2 min-h-24 hover:bg-gray-50 transition-colors cursor-pointer;
+    }
+
+    /* Stock level indicator */
+    .stock-bar { @apply h-2 rounded-full bg-gray-200 overflow-hidden; }
+    .stock-bar-fill { @apply h-full rounded-full transition-all duration-300; }
+
+    /* Print utilities */
+    @media print {
+        .sidebar, .topbar, .no-print { @apply hidden; }
+        .main-wrapper { @apply ml-0; }
+        .card { @apply shadow-none border; }
+    }
+}
+
+/* ─────────────────────────────────────────
+   ANIMATIONS
+───────────────────────────────────────── */
+@layer utilities {
+    .fade-in {
+        animation: fadeIn 0.2s ease-out;
+    }
+    .slide-up {
+        animation: slideUp 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+    }
+    @keyframes slideUp {
+        from { opacity: 0; transform: translateY(8px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+}
+
+/* Livewire loading indicator */
+[wire\:loading] { display: none; }
+[wire\:loading][wire\:loading] { display: initial; }
